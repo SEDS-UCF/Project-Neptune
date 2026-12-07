@@ -1,0 +1,5 @@
+[project]
+name = "neptune-ground-systems-gui"
+
+[tool.pyside6-project]
+files = ["main.py", "neptune_gui/Main.qml", "neptune_gui/qmldir", "neptune_gui/backend.py"]
