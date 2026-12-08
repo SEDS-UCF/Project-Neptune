@@ -1,0 +1,9 @@
+services:
+  - class: org.yamcs.http.HttpServer
+    args:
+      address: '127.0.0.1'
+      port: 8091
+
+dataDir: '../../data'
+instances:
+  - neptune

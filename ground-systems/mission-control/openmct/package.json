@@ -1,0 +1,22 @@
+{
+  "name": "neptune-openmct",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open MCT interface for the existing Neptune Yamcs instance",
+  "scripts": {
+    "build": "esbuild node_modules/openmct-yamcs/src/openmct-yamcs.js --bundle --format=iife --global-name=NeptuneYamcs --outfile=.cache/yamcs-adapter.js",
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=24.14.1" },
+  "dependencies": {
+    "eventemitter3": "4.0.7",
+    "file-saver": "2.0.5",
+    "http-proxy": "1.18.1",
+    "leaflet": "1.9.4",
+    "openmct": "4.3.1",
+    "openmct-yamcs": "https://codeload.github.com/akhenry/openmct-yamcs/tar.gz/869740b443c49e960ece2e4ea1846e1c17e3a875"
+  },
+  "devDependencies": { "esbuild": "0.28.2" },
+  "overrides": { "openmct-yamcs": { "openmct": "$openmct" } }
+}

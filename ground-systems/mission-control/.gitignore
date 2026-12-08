@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+target/
+data/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

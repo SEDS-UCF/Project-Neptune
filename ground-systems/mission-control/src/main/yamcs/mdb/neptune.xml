@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpaceSystem name="neptune" xmlns="http://www.omg.org/spec/XTCE/20180204">
+  <LongDescription>Dictionary for the proposed BasicFlightStatus profile in Project Neptune Flight Computer Data and Interfaces, revision 0.2. CCSDS Space Packet Protocol is selected; APIDs 0x101/0x102 and payload schema 1 remain mission-profile allocations for review. CRC verification and finite-value/age/flag consistency checks belong in packet processing. Decoding the usable flags does not automatically invalidate their associated values; consumers must enforce usability. Battery alarms, transmission rates and receiver expiration limits are not yet assigned.</LongDescription>
+  <Header version="0.2" date="2026-11-28" />
+  <TelemetryMetaData>
+    <ParameterTypeSet>
+      <IntegerParameterType name="UInt1" signed="false">
+        <IntegerDataEncoding sizeInBits="1" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt2" signed="false">
+        <IntegerDataEncoding sizeInBits="2" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt3" signed="false">
+        <IntegerDataEncoding sizeInBits="3" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt8" signed="false">
+        <IntegerDataEncoding sizeInBits="8" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt11" signed="false">
+        <IntegerDataEncoding sizeInBits="11" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt14" signed="false">
+        <IntegerDataEncoding sizeInBits="14" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt16" signed="false">
+        <IntegerDataEncoding sizeInBits="16" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt29" signed="false">
+        <IntegerDataEncoding sizeInBits="29" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="UInt32" signed="false">
+        <IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <IntegerParameterType name="Milliseconds" signed="false">
+        <UnitSet><Unit>ms</Unit></UnitSet>
+        <IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="mostSignificantByteFirst" />
+      </IntegerParameterType>
+      <BooleanParameterType name="Flag">
+        <IntegerDataEncoding sizeInBits="1" encoding="unsigned" />
+      </BooleanParameterType>
+      <FloatParameterType name="AltitudeAboveLaunch" sizeInBits="32">
+        <UnitSet><Unit>m</Unit></UnitSet>
+        <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst" />
+      </FloatParameterType>
+      <FloatParameterType name="BatteryVoltage" sizeInBits="32">
+        <UnitSet><Unit>V</Unit></UnitSet>
+        <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst" />
+      </FloatParameterType>
+    </ParameterTypeSet>
+    <ParameterSet>
+      <Parameter name="ccsds_version" parameterTypeRef="UInt3" shortDescription="CCSDS packet version 0; independent of the Neptune payload schema." />
+      <Parameter name="packet_type" parameterTypeRef="UInt1" shortDescription="0 for telemetry; this dictionary defines no commands." />
+      <Parameter name="secondary_header_present" parameterTypeRef="UInt1" shortDescription="0 for this profile, which has no secondary header." />
+      <Parameter name="apid" parameterTypeRef="UInt11" shortDescription="Proposed 257 (0x101) for booster and 258 (0x102) for sustainer BasicFlightStatus." />
+      <Parameter name="sequence_flags" parameterTypeRef="UInt2" shortDescription="3 denotes a complete, unsegmented packet." />
+      <Parameter name="sequence_count" parameterTypeRef="UInt14" shortDescription="Per-APID counter, wrapping modulo 16384; not a command request identifier." />
+      <Parameter name="packet_data_length" parameterTypeRef="UInt16" shortDescription="Data-field bytes minus one: 33 for this 40-byte packet, including CRC." />
+      <Parameter name="payload_schema_version" parameterTypeRef="UInt8" shortDescription="Neptune application layout version 1; not the CCSDS packet version." />
+      <Parameter name="reserved" parameterTypeRef="UInt8" shortDescription="Must be zero in payload schema 1." />
+    </ParameterSet>
+    <ContainerSet>
+      <SequenceContainer name="FlightStatusPrefix" abstract="true">
+        <LongDescription>Six-byte CCSDS primary header followed by the first two bytes of Neptune user data: payload schema and reserved byte. The latter are not a CCSDS secondary header. Stage-specific values are decoded only when a child container matches.</LongDescription>
+        <EntryList>
+          <ParameterRefEntry parameterRef="ccsds_version" />
+          <ParameterRefEntry parameterRef="packet_type" />
+          <ParameterRefEntry parameterRef="secondary_header_present" />
+          <ParameterRefEntry parameterRef="apid" />
+          <ParameterRefEntry parameterRef="sequence_flags" />
+          <ParameterRefEntry parameterRef="sequence_count" />
+          <ParameterRefEntry parameterRef="packet_data_length" />
+          <ParameterRefEntry parameterRef="payload_schema_version" />
+          <ParameterRefEntry parameterRef="reserved" />
+        </EntryList>
+      </SequenceContainer>
+    </ContainerSet>
+  </TelemetryMetaData>
+  <SpaceSystem name="booster">
+    <TelemetryMetaData>
+      <ParameterSet>
+        <Parameter name="source_boot_id" parameterTypeRef="/neptune/UInt32" shortDescription="Nonzero source startup identifier; generation/non-reuse policy remains to be implemented." />
+        <Parameter name="packet_time_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Source uptime at assembly, modulo 2^32 ms; not UTC or ground reception time." />
+        <Parameter name="data_flags" parameterTypeRef="/neptune/UInt32" shortDescription="Bit 0 altitude usable; bit 1 battery usable; bit 2 synthetic; other bits must be zero." />
+        <Parameter name="flags_reserved" parameterTypeRef="/neptune/UInt29" shortDescription="Bits 31 through 3 of data_flags; must be zero." />
+        <Parameter name="synthetic_data" parameterTypeRef="/neptune/Flag" shortDescription="True if any measurement is simulated; treat the entire packet as development data." />
+        <Parameter name="battery_usable" parameterTypeRef="/neptune/Flag" shortDescription="Producer reports voltage available, finite and within agreed age/quality limits." />
+        <Parameter name="altitude_usable" parameterTypeRef="/neptune/Flag" shortDescription="Producer reports altitude available, finite and within agreed age/quality limits." />
+        <Parameter name="altitude_above_launch_m" parameterTypeRef="/neptune/AltitudeAboveLaunch" shortDescription="Estimated height relative to launch reference, not MSL or terrain height. Ignore when altitude_usable is false; zero may be an invalid placeholder." />
+        <Parameter name="battery_voltage_v" parameterTypeRef="/neptune/BatteryVoltage" shortDescription="Terminal voltage of the agreed supply battery; measurement point and alarms remain open. Ignore when battery_usable is false." />
+        <Parameter name="altitude_age_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Age at assembly, excluding later queue/link delays; 4294967295 means unknown/unusable." />
+        <Parameter name="battery_age_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Age or conservative upper bound at assembly; 4294967295 means unknown/unusable." />
+        <Parameter name="crc32" parameterTypeRef="/neptune/UInt32" shortDescription="Received CRC-32/ISO-HDLC over bytes 0 through 35, stored big-endian. Decoding does not verify it." />
+      </ParameterSet>
+      <ContainerSet>
+        <SequenceContainer name="BasicFlightStatus">
+          <EntryList>
+            <ParameterRefEntry parameterRef="source_boot_id" />
+            <ParameterRefEntry parameterRef="packet_time_ms" />
+            <ParameterRefEntry parameterRef="data_flags" />
+            <ParameterRefEntry parameterRef="flags_reserved">
+              <LocationInContainerInBits referenceLocation="containerStart"><FixedValue>128</FixedValue></LocationInContainerInBits>
+            </ParameterRefEntry>
+            <ParameterRefEntry parameterRef="synthetic_data" />
+            <ParameterRefEntry parameterRef="battery_usable" />
+            <ParameterRefEntry parameterRef="altitude_usable" />
+            <ParameterRefEntry parameterRef="altitude_above_launch_m" />
+            <ParameterRefEntry parameterRef="battery_voltage_v" />
+            <ParameterRefEntry parameterRef="altitude_age_ms" />
+            <ParameterRefEntry parameterRef="battery_age_ms" />
+            <ParameterRefEntry parameterRef="crc32" />
+          </EntryList>
+          <BaseContainer containerRef="/neptune/FlightStatusPrefix">
+            <RestrictionCriteria>
+              <ComparisonList>
+                <Comparison parameterRef="/neptune/ccsds_version" value="0" />
+                <Comparison parameterRef="/neptune/packet_type" value="0" />
+                <Comparison parameterRef="/neptune/secondary_header_present" value="0" />
+                <Comparison parameterRef="/neptune/apid" value="257" />
+                <Comparison parameterRef="/neptune/sequence_flags" value="3" />
+                <Comparison parameterRef="/neptune/packet_data_length" value="33" />
+                <Comparison parameterRef="/neptune/payload_schema_version" value="1" />
+                <Comparison parameterRef="/neptune/reserved" value="0" />
+              </ComparisonList>
+            </RestrictionCriteria>
+          </BaseContainer>
+        </SequenceContainer>
+      </ContainerSet>
+    </TelemetryMetaData>
+  </SpaceSystem>
+  <SpaceSystem name="sustainer">
+    <TelemetryMetaData>
+      <ParameterSet>
+        <Parameter name="source_boot_id" parameterTypeRef="/neptune/UInt32" shortDescription="Nonzero source startup identifier; generation/non-reuse policy remains to be implemented." />
+        <Parameter name="packet_time_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Source uptime at assembly, modulo 2^32 ms; not UTC or ground reception time." />
+        <Parameter name="data_flags" parameterTypeRef="/neptune/UInt32" shortDescription="Bit 0 altitude usable; bit 1 battery usable; bit 2 synthetic; other bits must be zero." />
+        <Parameter name="flags_reserved" parameterTypeRef="/neptune/UInt29" shortDescription="Bits 31 through 3 of data_flags; must be zero." />
+        <Parameter name="synthetic_data" parameterTypeRef="/neptune/Flag" shortDescription="True if any measurement is simulated; treat the entire packet as development data." />
+        <Parameter name="battery_usable" parameterTypeRef="/neptune/Flag" shortDescription="Producer reports voltage available, finite and within agreed age/quality limits." />
+        <Parameter name="altitude_usable" parameterTypeRef="/neptune/Flag" shortDescription="Producer reports altitude available, finite and within agreed age/quality limits." />
+        <Parameter name="altitude_above_launch_m" parameterTypeRef="/neptune/AltitudeAboveLaunch" shortDescription="Estimated height relative to launch reference, not MSL or terrain height. Ignore when altitude_usable is false; zero may be an invalid placeholder." />
+        <Parameter name="battery_voltage_v" parameterTypeRef="/neptune/BatteryVoltage" shortDescription="Terminal voltage of the agreed supply battery; measurement point and alarms remain open. Ignore when battery_usable is false." />
+        <Parameter name="altitude_age_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Age at assembly, excluding later queue/link delays; 4294967295 means unknown/unusable." />
+        <Parameter name="battery_age_ms" parameterTypeRef="/neptune/Milliseconds" shortDescription="Age or conservative upper bound at assembly; 4294967295 means unknown/unusable." />
+        <Parameter name="crc32" parameterTypeRef="/neptune/UInt32" shortDescription="Received CRC-32/ISO-HDLC over bytes 0 through 35, stored big-endian. Decoding does not verify it." />
+      </ParameterSet>
+      <ContainerSet>
+        <SequenceContainer name="BasicFlightStatus">
+          <EntryList>
+            <ParameterRefEntry parameterRef="source_boot_id" />
+            <ParameterRefEntry parameterRef="packet_time_ms" />
+            <ParameterRefEntry parameterRef="data_flags" />
+            <ParameterRefEntry parameterRef="flags_reserved">
+              <LocationInContainerInBits referenceLocation="containerStart"><FixedValue>128</FixedValue></LocationInContainerInBits>
+            </ParameterRefEntry>
+            <ParameterRefEntry parameterRef="synthetic_data" />
+            <ParameterRefEntry parameterRef="battery_usable" />
+            <ParameterRefEntry parameterRef="altitude_usable" />
+            <ParameterRefEntry parameterRef="altitude_above_launch_m" />
+            <ParameterRefEntry parameterRef="battery_voltage_v" />
+            <ParameterRefEntry parameterRef="altitude_age_ms" />
+            <ParameterRefEntry parameterRef="battery_age_ms" />
+            <ParameterRefEntry parameterRef="crc32" />
+          </EntryList>
+          <BaseContainer containerRef="/neptune/FlightStatusPrefix">
+            <RestrictionCriteria>
+              <ComparisonList>
+                <Comparison parameterRef="/neptune/ccsds_version" value="0" />
+                <Comparison parameterRef="/neptune/packet_type" value="0" />
+                <Comparison parameterRef="/neptune/secondary_header_present" value="0" />
+                <Comparison parameterRef="/neptune/apid" value="258" />
+                <Comparison parameterRef="/neptune/sequence_flags" value="3" />
+                <Comparison parameterRef="/neptune/packet_data_length" value="33" />
+                <Comparison parameterRef="/neptune/payload_schema_version" value="1" />
+                <Comparison parameterRef="/neptune/reserved" value="0" />
+              </ComparisonList>
+            </RestrictionCriteria>
+          </BaseContainer>
+        </SequenceContainer>
+      </ContainerSet>
+    </TelemetryMetaData>
+  </SpaceSystem>
+</SpaceSystem>

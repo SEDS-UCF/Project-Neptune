@@ -1,0 +1,45 @@
+services:
+  - class: org.yamcs.archive.XtceTmRecorder
+  - class: org.yamcs.archive.ParameterRecorder
+  - class: org.yamcs.archive.AlarmRecorder
+  - class: org.yamcs.archive.EventRecorder
+  - class: org.yamcs.archive.ReplayServer
+  - class: org.yamcs.parameter.SystemParametersService
+    args:
+      producers: [fs, jvm]
+  - class: org.yamcs.ProcessorCreatorService
+    args:
+      name: realtime
+      type: realtime
+  - class: org.yamcs.archive.CommandHistoryRecorder
+  - class: org.yamcs.parameterarchive.ParameterArchive
+    args:
+      realtimeFiller:
+        enabled: true
+  - class: org.yamcs.plists.ParameterListService
+dataLinks:
+  - name: mock-gateway
+    class: org.yamcs.tctm.TcpTmDataLink
+    stream: tm_realtime
+    host: 127.0.0.1
+    port: 10015
+    packetInputStreamClassName: org.yamcs.tctm.CcsdsPacketInputStream
+    packetInputStreamArgs:
+      maxPacketLength: 40
+    packetPreprocessorClassName: com.example.myproject.MyPacketPreprocessor
+mdb:
+  - type: xtce
+    args:
+      file: 'mdb/neptune.xml'
+streamConfig:
+  tm:
+    - name: tm_realtime
+      processor: realtime
+    - name: tm_dump
+  cmdHist: [cmdhist_realtime, cmdhist_dump]
+  event: [events_realtime, events_dump]
+  param: [pp_realtime, pp_dump, sys_param, proc_param]
+  parameterAlarm: [alarms_realtime]
+  tc:
+    - name: tc_realtime
+      processor: realtime

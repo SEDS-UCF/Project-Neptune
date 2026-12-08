@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neptune Open MCT - Simulated Telemetry</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/openmct/openmct.js"></script>
+  <script src="/vendor/yamcs-adapter.js"></script>
+  <script type="module" src="/neptune.mjs"></script>
+  <link rel="stylesheet" href="/neptune.css">
+</head>
+<body>
+  <template id="neptune-logo">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Project Neptune logo</title>
+  <desc id="logo-description"></desc>
+  <metadata></metadata>
+  <defs>
+    <clipPath id="planet-crescent-clip" clipPathUnits="userSpaceOnUse">
+      <path d="M150 0 A150 125 0 0 0 150 250 Z" />
+    </clipPath>
+    <radialGradient id="planet-sphere" cx="30%" cy="32%" r="95%">
+      <stop offset="0%" stop-color="#8FD4F5" />
+      <stop offset="30%" stop-color="#45AEE0" />
+      <stop offset="65%" stop-color="#1580C4" />
+      <stop offset="100%" stop-color="#045A94" />
+    </radialGradient>
+    <radialGradient id="planet-limb" cx="30%" cy="32%" r="95%">
+      <stop offset="0%" stop-color="#021E37" stop-opacity="0" />
+      <stop offset="72%" stop-color="#021E37" stop-opacity="0" />
+      <stop offset="100%" stop-color="#021E37" stop-opacity="0.55" />
+    </radialGradient>
+    <linearGradient id="trident-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250">
+      <stop offset="0%" stop-color="#FFE28C" />
+      <stop offset="45%" stop-color="#FFC904" />
+      <stop offset="100%" stop-color="#D99F00" />
+    </linearGradient>
+    <linearGradient id="terminator-fade" gradientUnits="userSpaceOnUse" x1="98" y1="0" x2="149" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#C4C4C4" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="terminator-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="175" height="270">
+      <rect x="-10" y="-10" width="175" height="270" fill="url(#terminator-fade)" />
+    </mask>
+    <filter id="planet-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="planet-softer" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <style>
+      .space-ink { fill: #F4F8FB; }
+      .label-stroke { fill: none; stroke: #F4F8FB; stroke-width: 8; stroke-linecap: butt; stroke-linejoin: miter; }
+    </style>
+  </defs>
+
+
+  <g id="project-label" aria-label="Project" transform="translate(143 146) scale(1.4)">
+    <path class="label-stroke" d="M4 44 V4 H18 A10 10 0 0 1 18 24 H4" />
+    <g transform="translate(56 0)"><path class="label-stroke" d="M4 44 V4 H18 A10 10 0 0 1 18 24 H4 M16 24 L28 44" /></g>
+    <g transform="translate(112 0)"><ellipse class="label-stroke" cx="16" cy="24" rx="12" ry="20" /></g>
+    <g transform="translate(168 0)"><path class="label-stroke" d="M24 4 V32 A10 10 0 0 1 4 32" /></g>
+    <g transform="translate(224 0)"><path class="label-stroke" d="M26 4 H4 V44 H26 M4 24 H22" /></g>
+    <g transform="translate(280 0)"><path class="label-stroke" d="M25 8 A13 20 0 1 0 25 40" /></g>
+    <g transform="translate(336 0)"><path class="label-stroke" d="M4 4 H28 M16 4 V44" /></g>
+  </g>
+
+  <g id="neptune-wordmark" aria-label="Neptune" transform="translate(140 250)">
+    <g id="letter-n-1" class="space-ink"><path d="M0 250 V0 h36 l88 168 V0 h36 v250 h-36 L36 82 V250 Z" /></g>
+
+    <g id="letter-e-planet" transform="translate(200 0)">
+      <g clip-path="url(#planet-crescent-clip)" mask="url(#terminator-mask)">
+        <rect x="-5" y="-5" width="160" height="260" fill="url(#planet-sphere)" />
+        <g filter="url(#planet-soft)">
+          <rect x="-10" y="30" width="170" height="22" fill="#BFE9FA" opacity="0.45" />
+          <rect x="-10" y="70" width="170" height="16" fill="#0A6FB0" opacity="0.45" />
+          <rect x="-10" y="118" width="170" height="26" fill="#7FD0F0" opacity="0.35" />
+          <rect x="-10" y="170" width="170" height="20" fill="#085E9E" opacity="0.5" />
+          <rect x="-10" y="208" width="170" height="26" fill="#04456F" opacity="0.5" />
+        </g>
+        <g filter="url(#planet-softer)">
+          <ellipse id="neptune-dark-spot" cx="55" cy="142" rx="26" ry="13" fill="#033F6F" opacity="0.85" />
+          <ellipse cx="70" cy="58" rx="46" ry="4" fill="#FFFFFF" opacity="0.5" />
+          <ellipse cx="48" cy="102" rx="32" ry="3" fill="#FFFFFF" opacity="0.35" />
+        </g>
+        <rect x="-5" y="-5" width="160" height="260" fill="url(#planet-limb)" />
+      </g>
+    </g>
+
+    <g id="letter-p" class="space-ink" transform="translate(390 0)">
+      <path fill-rule="evenodd" d="M0 250 V0 h90 c38 0 60 30 60 75 0 45-22 75-60 75 H36 V250 Z M36 36 h48 c22 0 32 12 32 39 0 27-10 39-32 39 H36 Z" />
+    </g>
+
+    <g id="letter-t-trident" transform="translate(580 0)">
+      <g stroke="url(#trident-gold)" fill="none" stroke-linecap="round">
+        <path d="M80 237 V80" stroke-width="30" />
+        <path d="M66 142 C38 133 24 114 24 88 V74" stroke-width="22" />
+        <path d="M94 142 C122 133 136 114 136 88 V74" stroke-width="22" />
+      </g>
+      <g fill="url(#trident-gold)">
+        <path d="M65 90 V70 C65 40 71 25 80 0 C89 25 95 40 95 70 V90 Z" />
+        <path d="M13 84 V70 C13 44 18 30 24 8 C30 30 35 44 35 70 V84 Z" />
+        <path d="M125 84 V70 C125 44 130 30 136 8 C142 30 147 44 147 70 V84 Z" />
+      </g>
+    </g>
+
+    <g id="letter-u" class="space-ink" transform="translate(780 0)">
+      <path d="M0 0 h36 v162 c0 36 17 52 44 52 27 0 44-16 44-52 V0 h36 v163 c0 57-33 87-80 87 -47 0-80-30-80-87 Z" />
+    </g>
+
+    <g id="letter-n-2" class="space-ink" transform="translate(980 0)"><path d="M0 250 V0 h36 l88 168 V0 h36 v250 h-36 L36 82 V250 Z" /></g>
+
+    <g id="letter-e-2" class="space-ink" transform="translate(1180 0)"><path d="M0 0 H140 V36 H36 V102 H132 V138 H36 V214 H140 V250 H0 Z" /></g>
+  </g>
+</svg>
+  </template>
+  <main id="openmct" aria-label="Neptune Open MCT mission control"></main>
+  <noscript>JavaScript is required to run the Open MCT dashboard.</noscript>
+</body>
+</html>
