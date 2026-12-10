@@ -4,7 +4,7 @@ Flight computer and power system firmware, hardware design files, and supporting
 
 ## Flight computer
 
-See the [flight computer README](flight-computer/README.md) for the NUCLEO-H5E5ZJ development tools, build instructions and current application status.
+See the [flight computer README](flight-computer/README.md) for the STM32H5E5ZJT6 development tools, build instructions and current application status.
 
 The [sensor driver list](docs/sensor-drivers.md) contains the source links and remaining STM32 integration work.
 

@@ -15,7 +15,7 @@ This is the shared Project Neptune repo. Start with your subteam's folder and ke
 | Project | Board | Folder to import into CubeIDE | Project name |
 | --- | --- | --- | --- |
 | Breakout bench tests | NUCLEO-H533RE | `avionics/bench-tests/STM32CubeIDE` | `neptune_h533re_bench` |
-| Flight computer | NUCLEO-H5E5ZJ | `avionics/flight-computer` | `neptune_avionics_bench` |
+| Flight computer | STM32H5E5ZJT6 | `avionics/flight-computer` | `neptune_flight_h5e5` |
 
 See the [bench README](avionics/bench-tests/README.md) for breakout boards and technical references, or the [flight computer README](avionics/flight-computer/README.md) for its tools and application.
 

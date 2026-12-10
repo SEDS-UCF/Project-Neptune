@@ -29,9 +29,6 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "stm32h5xx_hal.h"
 
-#include "stm32h5xx_nucleo.h"
-#include <stdio.h>
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -60,16 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define ARD_D0_Pin GPIO_PIN_8
-#define ARD_D0_GPIO_Port GPIOA
-#define VBUS_SENSE_Pin GPIO_PIN_11
-#define VBUS_SENSE_GPIO_Port GPIOA
-#define ARD_D1_Pin GPIO_PIN_4
-#define ARD_D1_GPIO_Port GPIOB
-#define FLT_Pin GPIO_PIN_8
-#define FLT_GPIO_Port GPIOB
-#define DBN_Pin GPIO_PIN_9
-#define DBN_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

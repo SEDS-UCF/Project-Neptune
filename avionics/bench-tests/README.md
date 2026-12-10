@@ -14,4 +14,4 @@ Import the `STM32CubeIDE` folder into STM32CubeIDE. Start editing in `Core/Src/m
 
 Open `neptune_h533re_bench.ioc` in STM32CubeMX for hardware configuration.
 
-[Development workflow](../../StartHere.md#development-workflow) | [Driver references](../docs/sensor-drivers.md) | [H5E5 configuration](../flight-computer/neptune_avionics_bench.ioc)
+[Development workflow](../../StartHere.md#development-workflow) | [Driver references](../docs/sensor-drivers.md) | [H5E5 configuration](../flight-computer/neptune_flight_h5e5.ioc)

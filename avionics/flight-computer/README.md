@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is the NUCLEO-H5E5ZJ flight-computer application. See [H533RE bench tests](../bench-tests/README.md) for the NUCLEO-H533RE setup.
+This is the STM32H5E5ZJT6 flight-computer application. See [H533RE bench tests](../bench-tests/README.md) for the NUCLEO-H533RE setup.
 
 STM32CubeMX-generated initialization and board-support code are in C. Handwritten application code uses C++.
 
@@ -25,7 +25,7 @@ Its Clock Configuration tab also lets you set the system and bus clocks and chec
 
 1. Clone the repository.
 2. Open STM32CubeIDE.
-3. Use File > Import > General > Existing Projects into Workspace to import the existing project named `neptune_avionics_bench`.
+3. Use File > Import > General > Existing Projects into Workspace to import the existing project named `neptune_flight_h5e5`.
 4. Leave "Copy projects into workspace" unchecked so the project remains in your repository clone.
 5. Select the Debug configuration and build the project.
 
