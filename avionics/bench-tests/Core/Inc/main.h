@@ -57,6 +57,20 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define GNSS_PPS_Pin GPIO_PIN_1
+#define GNSS_PPS_GPIO_Port GPIOA
+#define RADIO_IRQ_Pin GPIO_PIN_5
+#define RADIO_IRQ_GPIO_Port GPIOC
+#define RADIO_CS_Pin GPIO_PIN_0
+#define RADIO_CS_GPIO_Port GPIOB
+#define RADIO_BUSY_Pin GPIO_PIN_2
+#define RADIO_BUSY_GPIO_Port GPIOB
+#define STORAGE_CS_Pin GPIO_PIN_12
+#define STORAGE_CS_GPIO_Port GPIOB
+#define IMU_INT1_Pin GPIO_PIN_6
+#define IMU_INT1_GPIO_Port GPIOC
+#define IMU_INT2_Pin GPIO_PIN_7
+#define IMU_INT2_GPIO_Port GPIOC
 #define IMU_CS_Pin GPIO_PIN_9
 #define IMU_CS_GPIO_Port GPIOC
 
