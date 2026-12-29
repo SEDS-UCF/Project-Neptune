@@ -21,6 +21,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "imu.h"
+#include "barometer.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -30,6 +31,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define BAROMETER_I2C_ADDRESS 0x76U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -53,6 +55,8 @@ static ImuRawMeasurements raw_imu_measurements = {0};
 // This stores the converted measurements from the IMU.
 static ImuMeasurements imu_measurements = {0};
 
+volatile uint32_t imu_read_failure_count = 0;
+
 // This stores results of IMU operation.
 // 1. means the operation was not performed, 0 means the operation completed successfully, and less than 0 means an error occurred.
 volatile int32_t imu_read_status = 1;
@@ -66,6 +70,16 @@ volatile uint32_t gyroscope_sample_count = 0;
 //This variable stores the result of the IMU identity check.
 volatile int32_t imu_identity_status = 1;
 volatile int32_t imu_initialization_status = 1;
+
+static BarometerRawMeasurements raw_barometer_measurements = {0};
+static BarometerMeasurements barometer_measurements = {0};
+
+volatile int32_t barometer_initialization_status = 1;
+volatile int32_t barometer_read_status  = 1;
+volatile int32_t barometer_conversion_status = 1;
+volatile int32_t barometer_sample_creation_status = 1;
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -124,12 +138,31 @@ int main(void)
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
 
+  // Allows the IMU 10 milliseconds to startup.
+  HAL_Delay(10U);
   // This function call verifies that the device connected to SPI4 is the IMU.
   imu_identity_status = imu_check_identity(&hspi4);
 
   // Configure the IMU if its identity was verified.
   if (imu_identity_status == 0) {
 	  imu_initialization_status = imu_initialize(&hspi4);
+  }
+
+  barometer_initialization_status = barometer_initialize(&hi2c1, BAROMETER_I2C_ADDRESS);
+
+  if (barometer_initialization_status ==0) {
+	  barometer_read_status = barometer_read_measurements(&hi2c1, BAROMETER_I2C_ADDRESS, &raw_barometer_measurements);
+
+	  if (barometer_read_status == 0) {
+
+		  const uint64_t barometer_timestamp_us = (uint64_t)HAL_GetTick() * 1000ULL;
+
+		  barometer_conversion_status = convert_barometer_measurements(&raw_barometer_measurements, &barometer_measurements);
+
+		  if (barometer_conversion_status == 0) {
+			  barometer_sample_creation_status = create_barometer_sample(&raw_barometer_measurements, &barometer_measurements, barometer_timestamp_us);
+		  }
+	  }
   }
   /* USER CODE END 2 */
 
@@ -173,6 +206,8 @@ int main(void)
 	    		}
 	    	}
 	    } else {
+	    	++imu_read_failure_count;
+
 	        imu_conversion_status = 1;
 	        imu_measurements.low_g_updated = 0;
 	        imu_measurements.high_g_updated = 0;
